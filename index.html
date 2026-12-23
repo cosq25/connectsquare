@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>커넥트스퀘어</title>
+<meta name="description" content="스토리가 있는 가상공간을 만드는 커넥트스퀘어의 메타버스 공간 제작 포트폴리오">
+<meta property="og:title" content="커넥트스퀘어">
+<meta property="og:description" content="스토리가 있는 가상공간에서 상상과 현실이 만나는 차별화된 경험을 제공합니다">
+<meta name="theme-color" content="#071233">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:dark;--bg:#071233;--deep:#040a20;--blue:#3b5bdb;--sky:#8fd0ff;--ink:#fff;--soft:#b9c6ea}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.pad{padding-inline:max(4vw,18px)}
+header{position:fixed;inset:0 0 auto;z-index:5;height:68px;display:flex;align-items:center;justify-content:space-between;transition:background .3s}
+header.on{background:#071233f2}
+header img{width:clamp(150px,17vw,220px);height:auto}
+nav{display:flex;gap:clamp(14px,2.5vw,34px);font-weight:600;font-size:16px}
+nav a{padding:10px 0}
+nav a:hover{color:var(--sky)}
+
+.hero{position:relative;height:100svh;min-height:560px;max-height:1100px;overflow:hidden;display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:drift 24s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#071233a6 0,#07123300 24%,#07123300 38%,#071233e0 80%,#071233 100%)}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.hero div{position:relative;z-index:1;width:100%;padding-bottom:clamp(36px,6vh,72px)}
+h1{font-size:clamp(33px,5.4vw,76px);line-height:1.18;font-weight:800;letter-spacing:-.03em}
+h1 span{display:block}
+.go{display:inline-flex;align-items:center;min-height:54px;margin-top:28px;padding:0 28px;background:#fff;color:#071233;font-weight:700;border-radius:4px}
+.go:hover{background:var(--sky)}
+
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:clamp(28px,4vw,52px)}
+dl div{display:flex;flex-direction:column-reverse}
+dt{color:var(--soft)}
+dd{font-size:clamp(36px,5vw,68px);font-weight:800;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+dd small{font-size:.5em;margin-left:3px;font-weight:700}
+
+h2{font-size:clamp(32px,4.4vw,58px);line-height:1.15;font-weight:800;letter-spacing:-.03em}
+#portfolio{padding-top:clamp(48px,7vw,104px)}
+#portfolio>p{color:var(--soft);margin:12px 0 clamp(24px,3vw,44px)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:6px;padding-inline:6px}
+.grid button{position:relative;overflow:hidden;aspect-ratio:1024/735;padding:0;background:var(--deep)}
+.grid .big{grid-area:span 2/span 2;aspect-ratio:auto}
+.grid .tall{grid-row:span 2;aspect-ratio:auto}
+.grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.grid button:hover img{transform:scale(1.07)}
+.grid button:focus-visible{outline-offset:-4px}
+
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px 6px 0}
+.films iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--deep)}
+
+#contact{background:var(--blue);margin-top:clamp(56px,8vw,120px);padding-block:clamp(52px,8vw,120px)}
+#contact h2+p{margin-top:12px;color:#e6ecff}
+.ways{margin-top:clamp(28px,4vw,56px);border-top:2px solid #fff}
+.ways a{display:grid;grid-template-columns:minmax(76px,1fr) 4fr auto;align-items:center;gap:16px;padding-block:clamp(18px,2.4vw,32px);border-bottom:1px solid #ffffff66;transition:padding .25s}
+.ways a:hover{padding-left:14px}
+.ways b{font-size:clamp(20px,3.6vw,50px);line-height:1.2;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ways .addr{font-size:clamp(18px,2.2vw,30px)}
+.ways i{font-style:normal;font-weight:700;white-space:nowrap}
+footer{background:var(--deep);color:var(--soft);padding-block:28px;font-size:15px}
+
+dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#030818f7;color:#fff}
+dialog img{position:absolute;inset:64px 76px;width:calc(100% - 152px);height:calc(100% - 128px);object-fit:contain}
+dialog button{position:absolute;z-index:1;width:56px;height:56px;display:grid;place-items:center}
+dialog button:hover{color:var(--sky)}
+dialog svg{width:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#x{top:6px;right:10px}#prev{left:10px;top:calc(50% - 28px)}#next{right:10px;top:calc(50% - 28px)}
+#n{position:absolute;bottom:18px;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ dl,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid,.films{gap:4px;padding-inline:4px}
+ .films{grid-template-columns:minmax(0,1fr)}
+ .grid .big{grid-area:span 1/span 2;aspect-ratio:1024/735}
+ h1{font-size:7.6vw}
+ .ways a{grid-template-columns:minmax(0,1fr) auto}.ways span{grid-column:1/-1;margin-bottom:-12px}
+ dialog img{inset:64px 0;width:100%;height:calc(100% - 144px)}
+ #prev,#next{top:auto;bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="pad"><a href="#top"><img src="images/logo.png" width="624" height="51" alt="커넥트스퀘어"></a>
+<nav><a href="#portfolio">포트폴리오</a><a href="#contact">연락처</a></nav></header>
+
+<main id="top">
+<section class="hero"><img src="images/work/02.webp" alt="" fetchpriority="high">
+<div class="pad"><h1><span>스토리가 있는 가상공간에서</span><span>상상과 현실이 만나는</span><span>차별화된 경험을 제공합니다</span></h1>
+<a class="go" href="#portfolio">포트폴리오 보기</a></div></section>
+
+<dl class="pad">
+<div><dt>메타버스 프로젝트 수행</dt><dd>70<small>건</small></dd></div>
+<div><dt>가상공간 제작</dt><dd>540<small>개</small></dd></div>
+<div><dt>교육/행사 만족도</dt><dd>95.5<small>%</small></dd></div>
+<div><dt>재계약율</dt><dd>62<small>%</small></dd></div>
+</dl>
+
+<section id="portfolio"><h2 class="pad">포트폴리오</h2>
+<p class="pad">이미지를 누르면 크게 볼 수 있습니다.</p>
+<div class="grid" id="grid"></div>
+<div class="films">
+<iframe loading="lazy" title="가상공간 소개 영상 1" allow="autoplay; fullscreen; picture-in-picture" src="https://player.vimeo.com/video/1028697436?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"></iframe>
+<iframe loading="lazy" title="가상공간 소개 영상 2" allow="autoplay; fullscreen; picture-in-picture" src="https://player.vimeo.com/video/1029472768?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0"></iframe>
+</div></section>
+
+<section id="contact" class="pad"><h2>프로젝트 문의</h2><p>전화나 이메일로 편하게 연락해 주세요.</p>
+<div class="ways">
+<a href="tel:070-8098-8091"><span>전화</span><b>070-8098-8091</b><i>전화 걸기</i></a>
+<a href="mailto:info@cosq.co.kr"><span>이메일</span><b>info@cosq.co.kr</b><i>메일 쓰기</i></a>
+<a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%84%9C%EA%B0%95%EB%A1%9C%20133" target="_blank" rel="noopener"><span>주소</span><b class="addr">서울특별시 마포구 서강로 133 신촌병우빌딩 8층</b><i>지도 보기</i></a>
+</div></section>
+</main>
+<footer class="pad">© 2024 (주)커넥트스퀘어. All rights reserved.</footer>
+
+<dialog id="box" aria-label="포트폴리오 크게 보기"><img id="pic" alt="">
+<button id="x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<button id="prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+<button id="next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+<p id="n"></p></dialog>
+
+<script>
+{
+// 이미지 파일 번호(01.webp~) 순서의 설명(화면 낭독·검색용). order는 화면에 놓는 순서, big/tall은 크게 보일 파일 번호.
+const names=["우주 정거장 행사장","우주 박람회장","보라색 OX 퀴즈 공간","초록 언덕 캠핑장","흰색 컨퍼런스 홀","강변 마을","유리벽 업무 공간","도심 광장","한옥이 있는 하늘섬","밤의 캠핑장","미래 도시 광장","학교 건물","컨퍼런스 전시장","기업 전시관","대강당","섬마을 놀이공원","바위섬 탐험 맵","옥상 정원이 있는 건물","섬 위의 통나무집","통나무집 내부","교육장과 사무 공간","전시장 외관","하늘 위 전시관","브랜드 행사 무대","감옥 탈출 공간","슈퍼마켓","섬마을 타운","스키장","스포츠 타운","바다와 해변","하늘섬으로 이어지는 세로 맵","달 표면 OX 퀴즈 공간"];
+const order=names.map((_,k)=>k+1);order.splice(20,0,order.splice(30,1)[0]);
+const works=order.map(n=>names[n-1]),big=[1,6,11,19,27],tall=[31],$=i=>document.getElementById(i),f=k=>String(order[k]).padStart(2,'0');
+$('grid').innerHTML=works.map((w,k)=>{const i=order[k];return `<button data-i="${k}" class="${big.includes(i)?'big':tall.includes(i)?'tall':''}" aria-label="${w} 크게 보기"><img loading="lazy" src="images/thumb/${f(k)}.webp" alt="${w}"></button>`}).join('');
+let c=0;const box=$('box');
+const show=k=>{c=(k+works.length)%works.length;$('pic').src=`images/work/${f(c)}.webp`;$('pic').alt=works[c];$('n').textContent=`${c+1} / ${works.length}`};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);box.showModal()}};
+$('x').onclick=()=>box.close();$('prev').onclick=()=>show(c-1);$('next').onclick=()=>show(c+1);
+box.onclick=e=>{if(e.target===box)box.close()};
+box.onkeydown=e=>{if(e.key==='ArrowLeft')show(c-1);if(e.key==='ArrowRight')show(c+1)};
+let sx=0;box.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+box.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(c+(d<0?1:-1))});
+const bar=()=>document.querySelector('header').classList.toggle('on',scrollY>40);
+addEventListener('scroll',bar,{passive:true});bar();
+}
+</script>
+</body>
+</html>
